@@ -71,7 +71,7 @@ python build_helpers/build_epub.py --no-calibre   # file-only build
 
 ## Dev workflow
 
-- Env: Nix flake + direnv (`use flake`); `.venv` (Python 3.13, editable install, TA-Lib present). Personal extras in `requirements-tony.txt`. Install: `pip install -r requirements-dev.txt && pip install -e ft_client/ && pip install -e .`
+- Env: direnv `layout python` (no flake; system Python 3.14 via nix profile, venv auto-created at `.direnv/python-3.14`). Personal extras in `requirements-tony.txt`. Install: `pip install -r requirements-dev.txt && pip install -e ft_client/ && pip install -e .`
 - Tests: `pytest tests/optimize/test_backtesting.py::test_foo` (addopts force `--dist loadscope`). CI: `pytest --random-order -n auto`; online tests need `--longrun` + `CI_WEB_PROXY` env. Never commit tradesv3*.sqlite or user_data content.
 - Lint: `ruff check` + `ruff format --check`; typecheck: `mypy freqtrade scripts tests` (tests/templates lenient per pyproject overrides).
 - Key dirs: `freqtrade/optimize/` (backtesting, hyperopt), `freqtrade/freqai/`, `freqtrade/exchange/` (ccxt wrappers), `freqtrade/rpc/` (API server, telegram), `freqtrade/commands/` (CLI subcommands).
